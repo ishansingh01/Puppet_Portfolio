@@ -94,7 +94,7 @@ export default function App() {
           <a href="/#projects" className="transition-colors hover:text-white">Projects</a>
           <a href="/#experience" className="transition-colors hover:text-white">Experience</a>
           <a href="/#stack" className="transition-colors hover:text-white">Stack</a>
-          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">Resume</a>
+          <a href="https://drive.google.com/file/d/1hpT0PMVgam_6iQiJLq8j-Vk5969XiOjs/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">Resume</a>
           <a href="/#feedback" className="transition-colors hover:text-white">Feedback</a>
         </nav>
 
