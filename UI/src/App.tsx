@@ -1,8 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useTypewriter } from './useTypewriter';
+import { ProjectsSection } from './components/projects/ProjectsSection';
+import { FeedbackSection } from './components/FeedbackSection';
+import { ContactSection } from './components/ContactSection';
+import { Footer } from './components/Footer';
+import { StackSection } from './components/StackSection';
+import { ProcessSection } from './components/ProcessSection';
+import { HireMeModal } from './components/HireMeModal';
+import { HelloModal } from './components/HelloModal';
 
 export default function App() {
   const [copied, setCopied] = useState(false);
+  const [hireOpen, setHireOpen] = useState(false);
+  const [helloOpen, setHelloOpen] = useState(false);
 
   // Parallax tilt tracking cursor movement
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -12,7 +22,7 @@ export default function App() {
   const { displayedText } = useTypewriter(subHeading, 35, 300);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('hello@mainframe.co');
+    navigator.clipboard.writeText('ishansingh453@gmail.com');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -39,11 +49,39 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-[#240506] text-white selection:bg-rose-500 selection:text-white">
-      {/* Background Radial Gradient & Vignette */}
-      <div 
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,_rgba(180,30,45,0.45)_0%,_rgba(36,5,6,0.95)_60%,_rgba(15,2,3,1)_100%)]" 
-      />
+    <div id="top" className="relative w-full overflow-x-clip bg-[#07080D] text-white selection:bg-blue-500/40 selection:text-white">
+      {/* Shared page lighting: one continuous layer behind every section (no per-section backgrounds). */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
+        {/* Hero: crimson on the text side, midnight navy behind the portrait (echoes the navy vest).
+            Masked so both dissolve into the base colour before the fold. */}
+        <div
+          className="absolute inset-x-0 top-0 h-screen [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)]"
+          style={{
+            background: [
+              'radial-gradient(ellipse 55% 55% at 20% 38%, rgba(127,29,29,0.22), transparent 100%)',
+              'radial-gradient(ellipse 50% 60% at 76% 48%, rgba(30,58,138,0.28), transparent 100%)',
+            ].join(', '),
+          }}
+        />
+        {/* Lower sections: one repeating tile that alternates a crimson glow (left) and a cobalt glow
+            (right). Each glow fades out well inside its 1600px tile, so tiles join without seams and the
+            rhythm continues however tall the page grows. */}
+        <div
+          className="absolute inset-x-0 bottom-0 top-[90vh]"
+          style={{
+            backgroundImage: [
+              'radial-gradient(ellipse 48% 26% at 16% 30%, rgba(127,29,29,0.14), transparent 100%)',
+              'radial-gradient(ellipse 48% 26% at 84% 72%, rgba(30,64,175,0.16), transparent 100%)',
+            ].join(', '),
+            backgroundSize: '100% 1600px',
+            backgroundRepeat: 'repeat-y',
+          }}
+        />
+      </div>
+
+      <section className="relative z-[1] min-h-screen w-full bg-transparent">
+      {/* Bottom fade: sits above the portrait (z-10) but below hero content (z-20) */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-32 bg-gradient-to-b from-transparent to-[#07080D]" />
 
       {/* Navigation Bar */}
       <header className="relative z-30 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 md:px-12">
@@ -53,15 +91,16 @@ export default function App() {
         </div>
 
         <nav className="hidden items-center gap-8 text-sm font-medium text-neutral-300 md:flex">
-          <a href="#labs" className="transition-colors hover:text-white">Projects</a>
-          <a href="#studio" className="transition-colors hover:text-white">Experience</a>
-          <a href="#openings" className="transition-colors hover:text-white">Stack</a>
-          <a href="#shop" className="transition-colors hover:text-white">Resume</a>
+          <a href="/#projects" className="transition-colors hover:text-white">Projects</a>
+          <a href="/#experience" className="transition-colors hover:text-white">Experience</a>
+          <a href="/#stack" className="transition-colors hover:text-white">Stack</a>
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">Resume</a>
+          <a href="/#feedback" className="transition-colors hover:text-white">Feedback</a>
         </nav>
 
         <div>
           <a
-            href="mailto:ishansingh453@gmail.com"
+            href="/#contact"
             className="text-sm font-medium text-white transition-opacity hover:opacity-80"
           >
             Get in touch
@@ -89,26 +128,36 @@ export default function App() {
           {/* Action Button Pills */}
           <div className="mt-10 flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-3">
-              <button className="rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]">
-                Pitch us an idea
+              <a href="/#contact" className="rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]">
+                Pitch an idea
+              </a>
+              <button
+                type="button"
+                onClick={() => setHireOpen(true)}
+                aria-haspopup="dialog"
+                className="rounded-full border border-white/40 bg-white/5 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition-all duration-150 hover:border-white hover:bg-white/10 active:scale-[0.98]"
+              >
+                Hire me
               </button>
-              <button className="rounded-full border border-white/40 bg-white/5 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition-all duration-150 hover:border-white hover:bg-white/10 active:scale-[0.98]">
-                Come work here
-              </button>
-              <button className="rounded-full border border-white/40 bg-white/5 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition-all duration-150 hover:border-white hover:bg-white/10 active:scale-[0.98]">
+              <button
+                type="button"
+                onClick={() => setHelloOpen(true)}
+                aria-haspopup="dialog"
+                className="rounded-full border border-white/40 bg-white/5 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition-all duration-150 hover:border-white hover:bg-white/10 active:scale-[0.98]"
+              >
                 Send a brief hello
               </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <button className="rounded-full border border-white/20 bg-black/30 px-5 py-2.5 text-xs font-medium text-neutral-300 backdrop-blur-md transition hover:border-white/40 hover:text-white">
-                See how we operate
-              </button>
+              <a href="/#process" className="rounded-full border border-white/20 bg-black/30 px-5 py-2.5 text-xs font-medium text-neutral-300 backdrop-blur-md transition hover:border-white/40 hover:text-white">
+                See how I build
+              </a>
               <button
                 onClick={handleCopyEmail}
                 className="group flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-5 py-2.5 text-xs font-medium text-neutral-300 backdrop-blur-md transition hover:border-white/40 hover:text-white active:scale-95"
               >
-                <span>Reach us: <span className="underline decoration-white/30 underline-offset-2">ishansingh453@gmail.com</span></span>
+                <span>Reach me: <span className="underline decoration-white/30 underline-offset-2">ishansingh453@gmail.com</span></span>
                 <svg
                   className="h-3.5 w-3.5 text-neutral-400 transition-colors group-hover:text-white"
                   fill="none"
@@ -154,6 +203,17 @@ export default function App() {
           />
         </div>
       </div>
+      </section>
+
+      <ProjectsSection />
+      <StackSection />
+      <ProcessSection />
+      <FeedbackSection />
+      <ContactSection />
+      <Footer />
+
+      <HireMeModal open={hireOpen} onClose={() => setHireOpen(false)} />
+      <HelloModal open={helloOpen} onClose={() => setHelloOpen(false)} />
     </div>
   );
 }
